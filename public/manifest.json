@@ -1,9 +1,9 @@
 {
   "name": "World Draw",
   "short_name": "World Draw",
-  "description": "Quadro de desenho colaborativo em tempo real",
-  "start_url": ".",
-  "scope": ".",
+  "description": "Seus desenhos, salvos na nuvem",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#e5e7eb",

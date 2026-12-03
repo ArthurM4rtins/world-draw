@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>World Draw</title>
+</head>
+<body class="pagina">
+    <main class="cartao-login">
+        <h1 class="logo-grande">🌍 World Draw</h1>
+
+        <div class="abas" role="tablist">
+            <button type="button" class="aba ativo" data-modo="entrar" role="tab">Entrar</button>
+            <button type="button" class="aba" data-modo="criar" role="tab">Criar conta</button>
+        </div>
+
+        <form id="form-login" novalidate>
+            <label>
+                Usuário
+                <input id="usuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+            </label>
+            <label>
+                Senha
+                <input id="senha" name="password" type="password" autocomplete="current-password" required />
+            </label>
+            <p id="erro" class="erro" role="alert"></p>
+            <button id="enviar" type="submit" class="botao-primario">Entrar</button>
+        </form>
+    </main>
+
+    <script src="/api.js"></script>
+    <script src="/login.js"></script>
+</body>
+</html>

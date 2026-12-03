@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#111827" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>World Draw</title>
+</head>
+<body class="editor">
+    <header id="barra">
+        <button id="voltar" title="Voltar para a lista" aria-label="Voltar">←</button>
+        <button id="menu-toggle" title="Menu" aria-label="Menu">☰</button>
+        <input id="titulo" class="titulo" value="Sem título" maxlength="100" aria-label="Título do desenho" />
+        <span id="status" class="status">carregando…</span>
+
+        <div id="ferramentas">
+            <div class="grupo ferramentas">
+                <button class="tool ativo" data-tool="lapis" title="Lápis">✏️</button>
+                <button class="tool" data-tool="borracha" title="Borracha">🧽</button>
+                <button class="tool" data-tool="retangulo" title="Retângulo">▭</button>
+                <button class="tool" data-tool="quadrado" title="Quadrado">▢</button>
+                <button class="tool" data-tool="circulo" title="Círculo">◯</button>
+                <button class="tool" data-tool="mover" title="Mover / Expandir">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="5 9 2 12 5 15"></polyline>
+                        <polyline points="9 5 12 2 15 5"></polyline>
+                        <polyline points="15 19 12 22 9 19"></polyline>
+                        <polyline points="19 9 22 12 19 15"></polyline>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="grupo">
+                <input type="color" id="cor" value="#111827" title="Cor" />
+                <input type="range" id="espessura" min="1" max="40" value="4" title="Espessura" />
+            </div>
+
+            <div class="grupo">
+                <button id="undo" title="Desfazer">↶</button>
+                <button id="redo" title="Refazer">↷</button>
+                <button id="salvar" title="Salvar agora (Ctrl+S)">☁️</button>
+                <button id="baixar" title="Baixar PNG">💾</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="palco">
+        <canvas id="tela"></canvas>
+    </main>
+
+    <div id="dpad">
+        <button class="nav" data-dir="up" aria-label="Cima">▲</button>
+        <button class="nav" data-dir="left" aria-label="Esquerda">◀</button>
+        <button class="nav" data-dir="right" aria-label="Direita">▶</button>
+        <button class="nav" data-dir="down" aria-label="Baixo">▼</button>
+    </div>
+
+    <script src="/api.js"></script>
+    <script src="/editor.js"></script>
+</body>
+</html>

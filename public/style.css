@@ -192,3 +192,221 @@ body
 
     .status { order: 99; }       /* status fica no fim da barra */
 }
+
+/* ---------- Editor: titulo editavel ---------- */
+.titulo
+{
+    flex: 1 1 120px;
+    min-width: 0;
+    max-width: 260px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #f9fafb;
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 6px 8px;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.titulo:hover, .titulo:focus
+{
+    border-color: #374151;
+    background: #1f2937;
+    outline: none;
+}
+
+/* ---------- Paginas comuns (login / lista): rolam normalmente ---------- */
+body.pagina
+{
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+html:has(body.pagina) { overflow: auto; }
+
+body.pagina #barra { position: sticky; top: 0; z-index: 10; }
+
+.botao-primario
+{
+    display: inline-block;
+    background: #2563eb;
+    border: 1px solid #3b82f6;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao-primario:disabled { opacity: 0.6; cursor: wait; }
+
+#barra .botao-texto
+{
+    width: auto;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+/* ---------- Login ---------- */
+.cartao-login
+{
+    width: min(380px, calc(100% - 32px));
+    margin: 12vh auto 0;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    padding: 28px 24px;
+}
+
+.logo-grande
+{
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.abas
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f3f4f6;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 18px;
+}
+
+.aba
+{
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #4b5563;
+}
+
+.aba.ativo { background: #fff; color: #111827; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+#form-login { display: flex; flex-direction: column; gap: 14px; }
+
+#form-login label
+{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: #374151;
+}
+
+#form-login input
+{
+    font: inherit;
+    font-size: 16px; /* 16px evita zoom automatico no iOS */
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+#form-login input:focus { outline: 2px solid #2563eb; outline-offset: -1px; border-color: transparent; }
+
+.erro { color: #b91c1c; font-size: 14px; min-height: 1em; }
+
+/* ---------- Lista de desenhos ---------- */
+.lista-wrap
+{
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+.lista-topo
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.lista-topo h2 { font-size: 20px; color: #111827; }
+
+.vazio { color: #6b7280; padding: 30px 0; text-align: center; }
+
+.grade
+{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.cartao
+{
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.cartao:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+
+.cartao-link
+{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cartao-link strong,
+.cartao-link small
+{
+    padding: 0 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cartao-link strong { margin-top: 8px; font-size: 15px; color: #111827; }
+.cartao-link small { font-size: 12px; color: #6b7280; }
+
+.miniatura
+{
+    aspect-ratio: 4 / 3;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+
+.miniatura img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+
+.excluir
+{
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.excluir:hover { background: #fee2e2; }

@@ -1,14 +1,18 @@
-const CACHE = "world-draw-v4";
+const CACHE = "world-draw-v5";
 const ASSETS =
 [
-    "./",
-    "./index.html",
-    "./style.css",
-    "./app.js",
-    "./manifest.json",
-    "./icon.svg",
-    "./icon-192.png",
-    "./icon-512.png"
+    "/",
+    "/login",
+    "/editor",
+    "/style.css",
+    "/api.js",
+    "/login.js",
+    "/lista.js",
+    "/editor.js",
+    "/manifest.json",
+    "/icon.svg",
+    "/icon-192.png",
+    "/icon-512.png"
 ];
 
 self.addEventListener("install", function (e)
@@ -29,15 +33,27 @@ self.addEventListener("activate", function (e)
     self.clients.claim();
 });
 
+// rede primeiro (p/ pegar versao nova), cache so se estiver offline.
+// API nunca passa pelo cache: dados e login sao sempre ao vivo.
 self.addEventListener("fetch", function (e)
 {
-    // nao intercepta o websocket / socket.io
-    if (e.request.url.indexOf("/socket.io/") !== -1) return;
+    const url = new URL(e.request.url);
+    if (e.request.method !== "GET") return;
+    if (url.origin !== location.origin) return;
+    if (url.pathname.indexOf("/api/") === 0) return;
 
     e.respondWith(
-        caches.match(e.request).then(function (r)
+        fetch(e.request).then(function (r)
         {
-            return r || fetch(e.request);
+            if (r.ok)
+            {
+                const copia = r.clone();
+                caches.open(CACHE).then(function (c) { c.put(e.request, copia); });
+            }
+            return r;
+        }).catch(function ()
+        {
+            return caches.match(e.request, { ignoreSearch: true });
         })
     );
 });
