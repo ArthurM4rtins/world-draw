@@ -1,29 +1,30 @@
--- schema do World Draw. Idempotente: roda em banco novo ou ja existente (npm run migrate).
--- obs: o migrate separa os comandos por ponto e virgula, entao nao use esse caractere dentro de um comando nem em comentarios.
+-- schema do World Draw, igual ao banco Neon de producao em 03/12/2026 (apos a versao "rabisca").
+-- Idempotente: em banco novo cria tudo, em banco ja existente so garante colunas, padroes e regras.
+-- Nao apaga colunas nem dados.
+-- obs: o migrate separa os comandos por ponto e virgula, entao nao use esse caractere dentro de um comando.
 
 -- ---------- users ----------
+-- login por e-mail: nao existe mais a coluna username
 CREATE TABLE IF NOT EXISTS users
 (
     id            SERIAL PRIMARY KEY,
-    username      TEXT NOT NULL UNIQUE,
-    name          TEXT,
-    email         TEXT UNIQUE,
     password_hash TEXT NOT NULL,
-    created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+    name          TEXT NOT NULL,
+    email         TEXT NOT NULL
 );
 
--- bancos antigos: colunas que vieram depois
+-- bancos antigos: garante as colunas e o e-mail unico
 ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT;
 CREATE UNIQUE INDEX IF NOT EXISTS users_email_key ON users (email);
-ALTER TABLE users ALTER COLUMN username SET NOT NULL;
+ALTER TABLE users ALTER COLUMN name SET NOT NULL;
+ALTER TABLE users ALTER COLUMN email SET NOT NULL;
 
--- regras (name/email ficam opcionais p/ contas antigas, mas o cadastro novo exige os dois)
-ALTER TABLE users DROP CONSTRAINT IF EXISTS users_username_formato;
-ALTER TABLE users ADD CONSTRAINT users_username_formato CHECK (username ~ '^[a-z0-9_.-]{3,30}$');
+-- nome com 1 a 80 caracteres
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_name_tamanho;
 ALTER TABLE users ADD CONSTRAINT users_name_tamanho CHECK (name IS NULL OR char_length(name) BETWEEN 1 AND 80);
--- email sempre minusculo: o UNIQUE vira case-insensitive na pratica
+-- e-mail sempre minusculo (o unico vira case-insensitive na pratica), formato valido, ate 254 caracteres
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_email_formato;
 ALTER TABLE users ADD CONSTRAINT users_email_formato CHECK (email IS NULL OR (email = lower(email) AND char_length(email) <= 254 AND email ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'));
 
@@ -33,8 +34,8 @@ CREATE TABLE IF NOT EXISTS drawings
     id         SERIAL PRIMARY KEY,
     user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     title      TEXT NOT NULL DEFAULT 'Sem título',
-    width      INTEGER NOT NULL DEFAULT 1000,
-    height     INTEGER NOT NULL DEFAULT 1400,
+    width      INTEGER NOT NULL DEFAULT 1500,
+    height     INTEGER NOT NULL DEFAULT 1000,
     items      JSONB NOT NULL DEFAULT '[]'::jsonb,
     thumbnail  TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -43,11 +44,9 @@ CREATE TABLE IF NOT EXISTS drawings
 
 CREATE INDEX IF NOT EXISTS drawings_user_updated_idx ON drawings (user_id, updated_at DESC);
 
--- padroes iguais aos do editor (1000x1400)
-ALTER TABLE drawings ALTER COLUMN width SET DEFAULT 1000;
-ALTER TABLE drawings ALTER COLUMN height SET DEFAULT 1400;
+ALTER TABLE drawings ALTER COLUMN width SET DEFAULT 1500;
+ALTER TABLE drawings ALTER COLUMN height SET DEFAULT 1000;
 
--- regras (mesmos limites validados em lib/desenho.js)
 ALTER TABLE drawings DROP CONSTRAINT IF EXISTS drawings_title_tamanho;
 ALTER TABLE drawings ADD CONSTRAINT drawings_title_tamanho CHECK (char_length(title) BETWEEN 1 AND 100);
 ALTER TABLE drawings DROP CONSTRAINT IF EXISTS drawings_tamanho_valido;
