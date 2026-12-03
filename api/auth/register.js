@@ -2,37 +2,30 @@ const bcrypt = require("bcryptjs");
 const { db } = require("../../lib/db");
 const { emitirToken } = require("../../lib/auth");
 const { metodoNaoPermitido, corpo, tratar } = require("../../lib/http");
-
-const USUARIO_RE = /^[a-z0-9_.-]{3,30}$/;
+const { validarCadastro } = require("../../lib/usuario");
 
 module.exports = tratar(async function (req, res)
 {
     if (req.method !== "POST") return metodoNaoPermitido(res, ["POST"]);
 
-    const b = corpo(req);
-    const username = String(b.username || "").trim().toLowerCase();
-    const senha = String(b.password || "");
+    const v = validarCadastro(corpo(req));
+    if (!v.ok) return res.status(400).json({ erro: v.erro });
+    const d = v.dados;
 
-    if (!USUARIO_RE.test(username))
-    {
-        return res.status(400).json({ erro: "Usuário deve ter 3 a 30 caracteres: letras, números, _ . -" });
-    }
-    if (senha.length < 6 || senha.length > 72)
-    {
-        return res.status(400).json({ erro: "Senha deve ter entre 6 e 72 caracteres" });
-    }
-
-    const hash = await bcrypt.hash(senha, 10);
+    const hash = await bcrypt.hash(d.password, 10);
     const sql = db();
+    // sem alvo no ON CONFLICT: cobre os dois UNIQUE (username e email)
     const linhas = await sql`
-        INSERT INTO users (username, password_hash)
-        VALUES (${username}, ${hash})
-        ON CONFLICT (username) DO NOTHING
-        RETURNING id, username`;
+        INSERT INTO users (username, name, email, password_hash)
+        VALUES (${d.username}, ${d.name}, ${d.email}, ${hash})
+        ON CONFLICT DO NOTHING
+        RETURNING id, username, name, email`;
 
     if (linhas.length === 0)
     {
-        return res.status(409).json({ erro: "Esse usuário já existe" });
+        const existe = await sql`SELECT 1 FROM users WHERE username = ${d.username}`;
+        const erro = existe.length > 0 ? "Esse usuário já existe" : "Esse e-mail já está cadastrado";
+        return res.status(409).json({ erro: erro });
     }
 
     emitirToken(req, res, linhas[0]);

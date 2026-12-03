@@ -70,7 +70,10 @@ function cartao(d)
 
 api("GET", "/api/auth/me").then(function (r)
 {
-    document.getElementById("quem").textContent = r.usuario.username;
+    // contas antigas nao tem nome: cai no username
+    const quem = document.getElementById("quem");
+    quem.textContent = r.usuario.name || r.usuario.username;
+    quem.title = "@" + r.usuario.username + (r.usuario.email ? " · " + r.usuario.email : "");
     return api("GET", "/api/drawings");
 }).then(function (r)
 {

@@ -19,8 +19,16 @@
         </div>
 
         <form id="form-login" novalidate>
+            <label class="so-criar" hidden>
+                Nome
+                <input id="nome" name="name" autocomplete="name" maxlength="80" />
+            </label>
+            <label class="so-criar" hidden>
+                E-mail
+                <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" />
+            </label>
             <label>
-                Usuário
+                <span id="rotulo-usuario">Usuário ou e-mail</span>
                 <input id="usuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
             </label>
             <label>

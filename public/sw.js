@@ -1,4 +1,4 @@
-const CACHE = "world-draw-v5";
+const CACHE = "world-draw-v6";
 const ASSETS =
 [
     "/",

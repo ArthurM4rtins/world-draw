@@ -21,6 +21,8 @@ document.querySelectorAll(".aba").forEach(function (aba)
         modo = aba.dataset.modo;
         botao.textContent = (modo === "entrar") ? "Entrar" : "Criar conta";
         inputSenha.autocomplete = (modo === "entrar") ? "current-password" : "new-password";
+        document.querySelectorAll(".so-criar").forEach(function (el) { el.hidden = (modo === "entrar"); });
+        document.getElementById("rotulo-usuario").textContent = (modo === "entrar") ? "Usuário ou e-mail" : "Usuário";
         erroEl.textContent = "";
     });
 });
@@ -33,6 +35,11 @@ form.addEventListener("submit", function (e)
 
     const url = (modo === "entrar") ? "/api/auth/login" : "/api/auth/register";
     const dados = { username: inputUsuario.value, password: inputSenha.value };
+    if (modo === "criar")
+    {
+        dados.name = document.getElementById("nome").value;
+        dados.email = document.getElementById("email").value;
+    }
 
     api("POST", url, dados, { semRedirecionar: true })
         .then(function ()

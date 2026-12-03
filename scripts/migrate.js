@@ -7,7 +7,9 @@ async function main()
 {
     const sql = db();
     const texto = fs.readFileSync(path.join(__dirname, "..", "db", "schema.sql"), "utf8");
-    const comandos = texto.split(";").map(function (c) { return c.trim(); }).filter(Boolean);
+    // tira comentarios de linha antes de separar (um ";" num comentario quebraria o split)
+    const semComentarios = texto.split(/\r?\n/).filter(function (l) { return !l.trim().startsWith("--"); }).join("\n");
+    const comandos = semComentarios.split(";").map(function (c) { return c.trim(); }).filter(Boolean);
     for (const c of comandos)
     {
         await sql.query(c);

@@ -309,6 +309,8 @@ body.pagina #barra { position: sticky; top: 0; z-index: 10; }
     color: #374151;
 }
 
+#form-login label[hidden] { display: none; }
+
 #form-login input
 {
     font: inherit;
