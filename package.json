@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node --env-file=.env.local dev-server.js",
     "migrate": "node --env-file=.env.local scripts/migrate.js",
+    "seed": "node --env-file=.env.local scripts/seed.js",
     "icons": "node gen-icons.js"
   },
   "dependencies": {
